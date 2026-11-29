@@ -1,531 +1,957 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Pawfect - mạng xã hội dành riêng cho những người bạn bốn chân. Tìm bạn mới, chia sẻ khoảnh khắc và cùng nhau khám phá.">
-    <meta name="theme-color" content="#fffaf3">
-    <title>Pawfect — Thế giới dành riêng cho cún cưng</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --ink: #20241f;
-            --muted: #747a70;
-            --green: #49795a;
-            --green-dark: #31583f;
-            --lime: #d6ef9a;
-            --cream: #fffaf3;
-            --peach: #f8e8d7;
-            --white: #fff;
-            --line: #e9e8df;
-            --shadow: 0 22px 60px rgba(45, 58, 43, .12);
-        }
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b31">
+  <meta name="description" content="Hành trình lịch sử nước Nga từ Cách mạng tháng Mười đến Liên bang Nga hiện đại.">
+  <title>Biên niên sử Nga — Từ 1917 đến hiện đại</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #101b31;
+      --ink-soft: #17243d;
+      --paper: #f5f2ea;
+      --sand: #eee8d9;
+      --white: #fff;
+      --muted: #596174;
+      --gold: #d7ad5e;
+      --red: #a92d35;
+      --line: #d8d1c1;
+      --line-dark: #2a3956;
+      --serif: Arial, Helvetica, sans-serif;
+      --sans: Arial, Helvetica, sans-serif;
+      --content: 1120px;
+    }
 
-        * { box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-        body {
-            margin: 0;
-            color: var(--ink);
-            background: var(--cream);
-            font-family: "DM Sans", sans-serif;
-            line-height: 1.6;
-        }
-        a { color: inherit; text-decoration: none; }
-        button, input { font: inherit; }
-        img { display: block; max-width: 100%; }
-        .container { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
-        .eyebrow {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            color: var(--green);
-            font-size: .78rem;
-            font-weight: 800;
-            letter-spacing: .12em;
-            text-transform: uppercase;
-        }
-        .eyebrow::before { content: ""; width: 22px; height: 2px; background: currentColor; }
-        h1, h2, h3, p { margin-top: 0; }
-        h1, h2, h3 { font-family: "Plus Jakarta Sans", sans-serif; line-height: 1.12; }
-        h2 { margin-bottom: 16px; font-size: clamp(2rem, 4vw, 3.15rem); letter-spacing: -.045em; }
-        .section-copy { max-width: 570px; margin: 0 auto; color: var(--muted); font-size: 1.05rem; }
-        .section-heading { margin-bottom: 52px; text-align: center; }
-        .section-heading .eyebrow { margin-bottom: 14px; }
-        .button {
-            display: inline-flex;
-            min-height: 52px;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            padding: 0 23px;
-            border: 0;
-            border-radius: 999px;
-            background: var(--green);
-            color: var(--white);
-            font-weight: 700;
-            cursor: pointer;
-            transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
-        }
-        .button:hover { transform: translateY(-2px); background: var(--green-dark); box-shadow: 0 10px 24px rgba(49, 88, 63, .2); }
-        .button-light { background: var(--lime); color: var(--ink); }
-        .button-light:hover { background: #c8e881; }
-        .button-outline { border: 1px solid var(--line); background: transparent; color: var(--ink); }
-        .button-outline:hover { background: var(--white); }
+    * { box-sizing: border-box; }
 
-        /* Navbar */
-        .site-header { position: relative; z-index: 5; }
-        .navbar { display: flex; height: 84px; align-items: center; justify-content: space-between; }
-        .brand { display: inline-flex; align-items: center; gap: 10px; font: 800 1.35rem "Plus Jakarta Sans", sans-serif; letter-spacing: -.06em; }
-        .brand-mark {
-            display: grid;
-            width: 38px;
-            height: 38px;
-            place-items: center;
-            border-radius: 13px;
-            background: var(--lime);
-            font-size: 1.25rem;
-        }
-        .nav-links { display: flex; align-items: center; gap: 32px; color: #555d53; font-size: .93rem; font-weight: 600; }
-        .nav-links a:hover, .footer-links a:hover { color: var(--green); }
-        .nav-cta { min-height: 44px; padding: 0 19px; font-size: .9rem; }
-        .menu-toggle { display: none; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: var(--white); font-size: 1.2rem; cursor: pointer; }
+    html { scroll-behavior: smooth; scroll-padding-top: 82px; }
 
-        /* Hero */
-        .hero { overflow: hidden; padding: 42px 0 100px; }
-        .hero-grid { display: grid; min-height: 510px; grid-template-columns: 1fr 1fr; align-items: center; gap: 50px; }
-        .hero-copy { position: relative; z-index: 1; }
-        .hero-copy .eyebrow { margin-bottom: 20px; }
-        .hero h1 { max-width: 590px; margin-bottom: 22px; font-size: clamp(3.1rem, 6vw, 5.35rem); letter-spacing: -.075em; }
-        .hero h1 span { color: var(--green); }
-        .hero-copy > p { max-width: 490px; margin-bottom: 30px; color: var(--muted); font-size: 1.12rem; }
-        .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
-        .hero-note { display: flex; align-items: center; gap: 11px; margin-top: 28px; color: var(--muted); font-size: .88rem; }
-        .avatar-stack { display: flex; padding-left: 7px; }
-        .avatar-stack img { width: 31px; height: 31px; margin-left: -7px; border: 2px solid var(--cream); border-radius: 50%; object-fit: cover; }
-        .hero-visual { position: relative; min-height: 480px; }
-        .hero-photo {
-            position: absolute;
-            inset: 12px 16px 10px 40px;
-            overflow: hidden;
-            border-radius: 48% 48% 34px 34px;
-            background: #d8dfc9;
-            box-shadow: var(--shadow);
-        }
-        .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
-        .hero-photo::after { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 48%, rgba(21, 36, 24, .28)); content: ""; }
-        .floating-card {
-            position: absolute;
-            z-index: 1;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 14px 17px;
-            border: 1px solid rgba(255,255,255,.7);
-            border-radius: 18px;
-            background: rgba(255,255,255,.95);
-            box-shadow: 0 14px 36px rgba(34, 48, 35, .12);
-        }
-        .floating-card strong { display: block; font-size: .88rem; }
-        .floating-card small { color: var(--muted); font-size: .76rem; }
-        .floating-icon { display: grid; width: 43px; height: 43px; place-items: center; border-radius: 14px; background: #eef5dd; font-size: 1.35rem; }
-        .card-match { top: 72px; left: -5px; }
-        .card-event { right: -5px; bottom: 42px; }
-        .card-event .floating-icon { background: #fff0e4; }
-        .sparkle { position: absolute; top: 5px; right: 5px; color: #e7a94c; font-size: 2rem; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.55;
+    }
 
-        /* Social proof */
-        .community-strip { padding: 28px 0 48px; border-top: 1px solid var(--line); text-align: center; }
-        .community-strip p { margin-bottom: 20px; color: var(--muted); font-size: .87rem; }
-        .community-count { color: var(--ink); font-weight: 800; }
-        .press-logos { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: clamp(30px, 7vw, 88px); color: #a0a397; }
-        .press-logos span { font: 800 1.15rem "Plus Jakarta Sans", sans-serif; letter-spacing: -.04em; }
-        .press-logos span:nth-child(2) { font-family: Georgia, serif; font-style: italic; }
-        .press-logos span:nth-child(3) { letter-spacing: .12em; font-size: .96rem; }
-        .press-logos span:nth-child(4) { font-weight: 600; }
-        .press-logos span:nth-child(5) { font-size: 1.3rem; }
+    a { color: inherit; }
+    button { font: inherit; }
 
-        /* Features */
-        .features { padding: 100px 0; background: var(--white); }
-        .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-        .feature-card { min-height: 260px; padding: 30px; border: 1px solid #efeee7; border-radius: 22px; background: #fffefa; transition: transform .2s ease, box-shadow .2s ease; }
-        .feature-card:hover { transform: translateY(-5px); box-shadow: 0 18px 40px rgba(45, 58, 43, .08); }
-        .feature-icon { display: grid; width: 54px; height: 54px; margin-bottom: 24px; place-items: center; border-radius: 17px; background: #edf4df; font-size: 1.55rem; }
-        .feature-card:nth-child(2) .feature-icon { background: #fff0e4; }
-        .feature-card:nth-child(3) .feature-icon { background: #e8eef9; }
-        .feature-card:nth-child(4) .feature-icon { background: #fce9ed; }
-        .feature-card:nth-child(5) .feature-icon { background: #f6f0dc; }
-        .feature-card:nth-child(6) .feature-icon { background: #e5f3ed; }
-        .feature-card h3 { margin-bottom: 11px; font-size: 1.16rem; }
-        .feature-card p { margin: 0; color: var(--muted); font-size: .94rem; }
+    .wrap {
+      width: min(var(--content), calc(100% - 64px));
+      margin-inline: auto;
+    }
 
-        /* Testimonials */
-        .testimonials { padding: 104px 0; }
-        .testimonial-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-        .quote-card { display: flex; min-height: 285px; flex-direction: column; padding: 28px; border-radius: 22px; background: var(--white); box-shadow: 0 10px 35px rgba(45, 58, 43, .045); }
-        .stars { margin-bottom: 18px; color: #e9aa4d; letter-spacing: .12em; }
-        .quote-card blockquote { flex: 1; margin: 0 0 24px; font-size: 1rem; line-height: 1.75; }
-        .quote-person { display: flex; align-items: center; gap: 12px; }
-        .quote-person img { width: 43px; height: 43px; border-radius: 50%; object-fit: cover; }
-        .quote-person strong { display: block; font-size: .9rem; }
-        .quote-person span { color: var(--muted); font-size: .8rem; }
+    .site-header {
+      position: sticky;
+      z-index: 20;
+      top: 0;
+      color: var(--white);
+      background: var(--ink);
+      border-bottom: 1px solid var(--line-dark);
+    }
 
-        /* Pricing */
-        .pricing { padding: 100px 0; background: #f5f5eb; }
-        .pricing-grid { display: grid; max-width: 950px; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 0 auto; align-items: stretch; }
-        .price-card { position: relative; padding: 29px 25px; border: 1px solid #e8e8dc; border-radius: 22px; background: var(--white); }
-        .price-card.featured { border: 2px solid var(--green); box-shadow: 0 18px 45px rgba(49, 88, 63, .12); }
-        .popular-label { position: absolute; top: -13px; left: 50%; padding: 5px 13px; transform: translateX(-50%); border-radius: 99px; background: var(--green); color: var(--white); font-size: .72rem; font-weight: 800; white-space: nowrap; }
-        .price-card h3 { margin-bottom: 8px; font-size: 1.15rem; }
-        .price-card > p { min-height: 44px; margin-bottom: 20px; color: var(--muted); font-size: .87rem; }
-        .price { margin-bottom: 23px; font: 800 2.45rem "Plus Jakarta Sans", sans-serif; letter-spacing: -.06em; }
-        .price small { color: var(--muted); font: 500 .85rem "DM Sans", sans-serif; letter-spacing: 0; }
-        .price-card ul { display: grid; gap: 13px; min-height: 160px; margin: 0 0 25px; padding: 0; list-style: none; color: #555d53; font-size: .88rem; }
-        .price-card li::before { content: "✓"; margin-right: 9px; color: var(--green); font-weight: 800; }
-        .price-card .button { width: 100%; }
+    .header-inner {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
 
-        /* CTA and footer */
-        .cta { padding: 94px 0; background: var(--green-dark); color: var(--white); text-align: center; }
-        .cta .eyebrow { color: var(--lime); }
-        .cta h2 { max-width: 700px; margin: 15px auto; }
-        .cta p { max-width: 570px; margin: 0 auto 28px; color: rgba(255,255,255,.76); }
-        .signup-form { display: flex; max-width: 470px; gap: 9px; margin: 0 auto; padding: 6px; border-radius: 999px; background: var(--white); }
-        .signup-form input { min-width: 0; flex: 1; padding: 0 16px; border: 0; outline: 0; border-radius: 999px; color: var(--ink); }
-        .signup-form input::placeholder { color: #9a9e95; }
-        .signup-form .button { min-height: 46px; white-space: nowrap; }
-        .form-message { min-height: 24px; margin: 12px auto 0; color: var(--lime); font-size: .9rem; }
-        .site-footer { padding: 50px 0 25px; background: #202b23; color: var(--white); }
-        .footer-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 40px; padding-bottom: 38px; }
-        .footer-brand { max-width: 310px; }
-        .footer-brand p { margin: 14px 0 0; color: rgba(255,255,255,.62); font-size: .9rem; }
-        .footer-links { display: flex; flex-wrap: wrap; gap: 22px; color: rgba(255,255,255,.76); font-size: .88rem; }
-        .footer-bottom { display: flex; justify-content: space-between; gap: 16px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.13); color: rgba(255,255,255,.52); font-size: .8rem; }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--white);
+      font: 700 17px/1 var(--serif);
+      text-decoration: none;
+      white-space: nowrap;
+    }
 
-        @media (max-width: 820px) {
-            .nav-links { gap: 17px; }
-            .hero { padding-top: 20px; }
-            .hero-grid { grid-template-columns: 1fr 0.9fr; gap: 24px; }
-            .hero-visual { min-height: 400px; }
-            .feature-grid { grid-template-columns: repeat(2, 1fr); }
-            .testimonial-grid { grid-template-columns: 1fr; }
-            .quote-card { min-height: 0; }
-            .pricing-grid { grid-template-columns: 1fr; max-width: 430px; gap: 22px; }
-            .price-card ul { min-height: 0; }
-        }
-        @media (max-width: 620px) {
-            .container { width: min(100% - 36px, 480px); }
-            .navbar { height: 72px; }
-            .menu-toggle { display: grid; place-items: center; }
-            .nav-links {
-                position: absolute;
-                top: 65px;
-                right: 18px;
-                left: 18px;
-                display: none;
-                align-items: stretch;
-                gap: 0;
-                padding: 10px;
-                border: 1px solid var(--line);
-                border-radius: 18px;
-                background: var(--white);
-                box-shadow: var(--shadow);
-            }
-            .nav-links.is-open { display: flex; flex-direction: column; }
-            .nav-links a { padding: 12px; }
-            .nav-links .nav-cta { margin-top: 5px; }
-            .hero { padding: 32px 0 60px; }
-            .hero-grid { grid-template-columns: 1fr; gap: 30px; }
-            .hero h1 { font-size: clamp(3rem, 14vw, 4.2rem); }
-            .hero-copy > p { font-size: 1rem; }
-            .hero-visual { min-height: 360px; margin: 0 0 0 -4px; }
-            .hero-photo { inset: 10px 18px 5px 27px; }
-            .card-match { top: 45px; left: 0; }
-            .card-event { right: 0; bottom: 25px; }
-            .community-strip { padding-bottom: 38px; }
-            .press-logos { gap: 20px 30px; }
-            .press-logos span { font-size: 1rem; }
-            .features, .testimonials, .pricing { padding: 72px 0; }
-            .section-heading { margin-bottom: 34px; }
-            .feature-grid { grid-template-columns: 1fr; gap: 13px; }
-            .feature-card { min-height: 0; padding: 24px; }
-            .feature-icon { margin-bottom: 17px; }
-            .cta { padding: 72px 0; }
-            .signup-form { align-items: stretch; flex-direction: column; padding: 8px; border-radius: 20px; }
-            .signup-form input { min-height: 45px; }
-            .footer-top, .footer-bottom { flex-direction: column; }
-            .footer-top { gap: 28px; }
-            .footer-links { gap: 15px 22px; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
-        }
-    </style>
+    .brand-mark {
+      width: 10px;
+      height: 10px;
+      background: var(--red);
+      display: inline-block;
+    }
+
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(14px, 2.2vw, 30px);
+    }
+
+    .desktop-nav a {
+      color: #e2e4e9;
+      font-size: 12px;
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+
+    .desktop-nav a:hover,
+    .desktop-nav a:focus-visible { color: var(--gold); }
+
+    .menu-toggle {
+      display: none;
+      width: 46px;
+      height: 46px;
+      border: 1px solid var(--line-dark);
+      color: var(--white);
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .menu-toggle span,
+    .menu-toggle::before,
+    .menu-toggle::after {
+      content: "";
+      display: block;
+      width: 21px;
+      height: 2px;
+      margin: 5px auto;
+      background: currentColor;
+    }
+
+    .hero {
+      padding: 76px 0 82px;
+      color: var(--white);
+      background: var(--ink);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(250px, .85fr);
+      align-items: center;
+      gap: 72px;
+    }
+
+    .eyebrow {
+      margin: 0 0 13px;
+      color: var(--red);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow.gold { color: var(--gold); }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1, h2, .serif {
+      font-family: var(--serif);
+      letter-spacing: -.035em;
+    }
+
+    h1 {
+      max-width: 700px;
+      margin-bottom: 14px;
+      font-size: clamp(38px, 5vw, 58px);
+      line-height: .99;
+    }
+
+    .hero-copy {
+      max-width: 540px;
+      margin-bottom: 24px;
+      color: #c9ced9;
+      font-size: 15px;
+    }
+
+    .button-row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .button {
+      display: inline-flex;
+      min-height: 40px;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 16px;
+      border: 1px solid transparent;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background .2s ease, color .2s ease, border-color .2s ease;
+    }
+
+    .button-primary { color: var(--white); background: var(--red); }
+    .button-primary:hover { background: #8d2028; }
+    .button-outline { border-color: var(--gold); color: var(--gold); }
+    .button-outline:hover { color: var(--ink); background: var(--gold); }
+
+    .cover-placeholder,
+    .photo-placeholder {
+      position: relative;
+      overflow: hidden;
+      background: repeating-linear-gradient(135deg, #1d2b46 0 10px, #17243d 10px 20px);
+      border: 1px solid #293958;
+    }
+
+    .cover-placeholder {
+      min-height: 240px;
+      display: flex;
+      align-items: flex-end;
+      padding: 22px;
+    }
+
+    .cover-caption strong {
+      display: block;
+      color: var(--gold);
+      font: 700 26px/1.1 var(--serif);
+    }
+
+    .cover-caption span {
+      display: block;
+      max-width: 250px;
+      margin-top: 8px;
+      color: #c4cad6;
+      font-size: 11px;
+    }
+
+    .section { padding: 68px 0; }
+    .section-sand { background: var(--sand); }
+    .section-dark { color: var(--white); background: var(--ink); }
+
+    .section-heading { margin-bottom: 26px; }
+
+    .section-heading h2 {
+      margin-bottom: 8px;
+      font-size: clamp(30px, 3.5vw, 42px);
+      line-height: 1.08;
+    }
+
+    .section-heading p:last-child {
+      max-width: 620px;
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .section-dark .section-heading p:last-child { color: #c2c8d4; }
+
+    .era-nav {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .era-nav a {
+      min-height: 54px;
+      padding: 10px;
+      background: var(--white);
+      border-top: 2px solid transparent;
+      color: var(--ink);
+      font: 700 13px/1.2 var(--serif);
+      text-decoration: none;
+    }
+
+    .era-nav a:hover,
+    .era-nav a:focus-visible { border-top-color: var(--red); }
+
+    .era-nav small {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--muted);
+      font: 10px/1.2 var(--sans);
+    }
+
+    .history-overview {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      padding: 24px;
+      background: var(--white);
+    }
+
+    .history-overview h3,
+    .event h3,
+    .person h3,
+    .resource-card h3 {
+      margin-bottom: 6px;
+      font: 700 20px/1.2 var(--serif);
+    }
+
+    .history-overview p,
+    .event p,
+    .person p,
+    .resource-card p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .mini-label {
+      margin-bottom: 8px;
+      color: var(--red);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .key-events {
+      display: grid;
+      grid-template-columns: 86px 1fr;
+      gap: 9px 12px;
+      align-content: start;
+      margin: 0;
+      font-size: 11px;
+    }
+
+    .key-events dt { color: var(--red); font-weight: 700; }
+    .key-events dd { margin: 0; color: var(--muted); }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: minmax(220px, .85fr) minmax(0, 1.15fr);
+      gap: 52px;
+      align-items: start;
+    }
+
+    .feature-intro h2 {
+      margin-bottom: 12px;
+      font-size: clamp(30px, 3.5vw, 42px);
+      line-height: 1.06;
+    }
+
+    .feature-intro > p:not(.eyebrow) {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .date-card {
+      margin-top: 18px;
+      padding: 20px;
+      color: var(--white);
+      background: var(--ink);
+    }
+
+    .date-card strong {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--gold);
+      font: 700 28px/1.15 var(--serif);
+    }
+
+    .date-card p { margin: 0; color: #c7cbd4; font-size: 12px; }
+    .date-card.outlined { border: 1px solid var(--gold); background: transparent; }
+
+    .event-list { display: grid; }
+
+    .event {
+      padding: 13px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-dark .event { border-color: var(--line-dark); }
+    .event:first-child { padding-top: 0; }
+    .event:last-child { border-bottom: 0; }
+
+    .event time {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--red);
+      font: 700 14px/1.3 var(--serif);
+    }
+
+    .section-dark .event time { color: var(--gold); }
+    .event h3 { margin-bottom: 3px; font: 700 14px/1.3 var(--sans); }
+    .section-dark .event p { color: #c2c8d4; }
+
+    .photo-placeholder {
+      min-height: 110px;
+      margin-top: 14px;
+      display: grid;
+      place-items: center;
+      color: #7a7c7d;
+      font-size: 10px;
+    }
+
+    .photo-placeholder.light {
+      background: repeating-linear-gradient(135deg, #e8e1d1 0 9px, #dfd7c6 9px 18px);
+      border: 0;
+    }
+
+    .modern-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .modern-card {
+      min-height: 128px;
+      padding: 16px;
+      background: var(--white);
+      border-top: 2px solid var(--ink);
+    }
+
+    .modern-card time {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--red);
+      font: 700 19px/1 var(--serif);
+    }
+
+    .modern-card h3 { margin-bottom: 5px; font: 700 14px/1.3 var(--serif); }
+    .modern-card p { margin: 0; color: var(--muted); font-size: 11px; }
+    .modern-card.future { background: transparent; border: 1px dashed #c9c1b2; }
+
+    .people-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .person .photo-placeholder { min-height: 150px; margin: 0 0 10px; }
+    .person h3 { margin-bottom: 2px; font-size: 15px; }
+    .person .years { display: block; margin-bottom: 6px; color: var(--red); font-size: 10px; font-weight: 700; }
+
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .resource-card {
+      min-height: 176px;
+      padding: 20px;
+      background: var(--white);
+      border: 1px solid #e8e3d9;
+    }
+
+    .resource-icon {
+      width: 24px;
+      height: 24px;
+      margin-bottom: 18px;
+      color: var(--ink);
+    }
+
+    .resource-card h3 { font-size: 17px; }
+    .resource-card p { min-height: 38px; }
+    .resource-card a {
+      display: inline-block;
+      margin-top: 9px;
+      color: var(--red);
+      font-size: 11px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .resource-card a:hover { text-decoration: underline; }
+
+    .site-footer {
+      padding: 34px 0 18px;
+      color: #c5cad5;
+      background: var(--ink);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr;
+      gap: 42px;
+      padding-bottom: 24px;
+    }
+
+    .footer-brand { margin-bottom: 10px; font-size: 18px; }
+    .site-footer p { max-width: 400px; margin-bottom: 0; font-size: 11px; }
+    .site-footer h2 {
+      margin-bottom: 10px;
+      color: var(--gold);
+      font: 700 10px/1.2 var(--sans);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .footer-links { display: grid; gap: 6px; }
+    .footer-links a { color: #c5cad5; font-size: 10px; text-decoration: none; }
+    .footer-links a:hover { color: var(--gold); }
+
+    .copyright {
+      padding-top: 12px;
+      border-top: 1px solid var(--line-dark);
+      color: #929bac;
+      font-size: 9px;
+    }
+
+    .mobile-menu {
+      position: fixed;
+      z-index: 30;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 24px;
+      color: var(--white);
+      background: var(--ink);
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity .2s ease, visibility .2s ease;
+    }
+
+    .mobile-menu.is-open { visibility: visible; opacity: 1; }
+
+    .mobile-menu-top { display: flex; justify-content: flex-end; }
+    .menu-close {
+      width: 46px;
+      height: 46px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      background: transparent;
+      font-size: 28px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .mobile-menu nav { margin-top: 22px; }
+    .mobile-menu nav a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--line-dark);
+      color: var(--white);
+      font: 700 clamp(22px, 6vw, 32px)/1.2 var(--serif);
+      text-decoration: none;
+    }
+    .mobile-menu nav a::after { content: "→"; color: var(--gold); font: 24px/1 var(--sans); }
+    .mobile-menu .button { width: 100%; min-height: 58px; margin-top: auto; font-size: 16px; }
+    .menu-toggle:focus-visible, .menu-close:focus-visible, a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    body.menu-open { overflow: hidden; }
+
+    @media (max-width: 760px) {
+      html { scroll-padding-top: 68px; }
+      .wrap { width: calc(100% - 40px); }
+      .header-inner { min-height: 68px; }
+      .brand { font-size: 22px; }
+      .brand-mark { width: 12px; height: 12px; }
+      .desktop-nav { display: none; }
+      .menu-toggle { display: block; }
+      .hero { padding: 70px 0 72px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+      .hero h1 { font-size: clamp(42px, 10vw, 66px); }
+      .hero-copy { font-size: 17px; line-height: 1.55; }
+      .button-row { display: grid; }
+      .button { min-height: 54px; font-size: 15px; }
+      .cover-placeholder { min-height: 260px; }
+      .cover-caption strong { font-size: 36px; }
+      .cover-caption span { font-size: 14px; }
+      .section { padding: 58px 0; }
+      .section-heading { margin-bottom: 24px; }
+      .section-heading h2, .feature-intro h2 { font-size: clamp(34px, 8vw, 48px); }
+      .section-heading p:last-child, .feature-intro > p:not(.eyebrow) { font-size: 16px; }
+      .era-nav { grid-template-columns: repeat(2, 1fr); gap: 7px; }
+      .era-nav a { min-height: 60px; padding: 11px; font-size: 14px; }
+      .history-overview { grid-template-columns: 1fr; gap: 22px; padding: 20px; }
+      .history-overview h3 { font-size: 22px; }
+      .history-overview p, .key-events { font-size: 13px; }
+      .key-events { grid-template-columns: 72px 1fr; }
+      .feature-grid { grid-template-columns: 1fr; gap: 30px; }
+      .feature-intro > p:not(.eyebrow) { line-height: 1.6; }
+      .date-card { margin-top: 24px; padding: 28px 22px; }
+      .date-card strong { font-size: 36px; }
+      .date-card p { font-size: 15px; }
+      .event { padding: 20px 0; }
+      .event time { font-size: 20px; }
+      .event h3 { margin-bottom: 5px; font-size: 17px; }
+      .event p { font-size: 15px; line-height: 1.55; }
+      .photo-placeholder { min-height: 170px; font-size: 12px; }
+      .modern-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .modern-card { min-height: 145px; padding: 13px; }
+      .modern-card time { font-size: 22px; }
+      .modern-card h3 { font-size: 15px; }
+      .modern-card p { font-size: 12px; }
+      .people-grid { grid-template-columns: repeat(2, 1fr); gap: 22px 12px; }
+      .person .photo-placeholder { min-height: 145px; }
+      .person h3 { font-size: 15px; }
+      .person p { font-size: 12px; }
+      .resource-grid { grid-template-columns: 1fr; gap: 12px; }
+      .resource-card { min-height: 210px; padding: 24px; }
+      .resource-icon { width: 32px; height: 32px; margin-bottom: 24px; }
+      .resource-card h3 { font-size: 22px; }
+      .resource-card p { min-height: 0; font-size: 15px; }
+      .resource-card a { margin-top: 14px; font-size: 15px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+      .footer-brand { font-size: 22px; }
+      .site-footer p, .footer-links a { font-size: 15px; }
+      .site-footer h2 { font-size: 13px; }
+      .footer-links { gap: 10px; }
+      .copyright { font-size: 11px; }
+    }
+
+    @media (max-width: 380px) {
+      .wrap { width: calc(100% - 32px); }
+      .brand { font-size: 19px; }
+      .modern-grid { grid-template-columns: 1fr; }
+      .modern-card { min-height: auto; }
+      .mobile-menu { padding: 18px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+
+    /* Ảnh thật */
+    .photo-fill { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .cover-placeholder::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(16,27,49,.92), rgba(16,27,49,.1) 65%); }
+    .cover-caption { position: relative; z-index: 1; }
+    .photo-figure { margin: 14px 0 0; }
+    .photo-figure figcaption { margin-top: 6px; color: var(--muted); font-size: 11px; }
+    .photo-placeholder.has-photo { display: block; min-height: 0; margin-top: 0; background: var(--sand); }
+    .photo-placeholder.has-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photo-placeholder.has-photo.wide { aspect-ratio: 16 / 10; }
+    .person .photo-placeholder.has-photo { aspect-ratio: 3 / 4; margin: 0 0 10px; }
+    .person .photo-placeholder.has-photo img { object-position: center top; filter: grayscale(.15); }
+    @media (max-width: 760px) { .photo-figure figcaption { font-size: 13px; } }
+  </style>
 </head>
 <body>
-    <header class="site-header">
-        <nav class="navbar container" aria-label="Điều hướng chính">
-            <a class="brand" href="#trang-chu" aria-label="Pawfect - Trang chủ">
-                <span class="brand-mark" aria-hidden="true">🐾</span>
-                pawfect
-            </a>
-            <button class="menu-toggle" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="nav-links">☰</button>
-            <div class="nav-links" id="nav-links">
-                <a href="#tinh-nang">Tính năng</a>
-                <a href="#cam-nhan">Cảm nhận</a>
-                <a href="#bang-gia">Bảng giá</a>
-                <a class="button nav-cta" href="#tham-gia">Tham gia ngay <span aria-hidden="true">↗</span></a>
-            </div>
-        </nav>
-    </header>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Biên niên sử Nga, về đầu trang">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Biên niên sử Nga</span>
+      </a>
+      <nav class="desktop-nav" aria-label="Điều hướng chính">
+        <a href="#timeline">Dòng thời gian</a>
+        <a href="#revolution">Cách mạng 1917</a>
+        <a href="#collapse">Sự sụp đổ Liên Xô</a>
+        <a href="#modern">Nước Nga hiện đại</a>
+        <a href="#people">Nhân vật</a>
+      </nav>
+      <button class="menu-toggle" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span>
+      </button>
+    </div>
+  </header>
 
-    <main>
-        <section class="hero" id="trang-chu">
-            <div class="hero-grid container">
-                <div class="hero-copy">
-                    <span class="eyebrow">Mạng xã hội của những chiếc mũi ướt</span>
-                    <h1>Thế giới của cún, <span>ngập tràn niềm vui.</span></h1>
-                    <p>Cho bé gặp gỡ những người bạn bốn chân mới, khám phá địa điểm thân thiện với cún và lưu lại mọi khoảnh khắc đáng yêu.</p>
-                    <div class="hero-actions">
-                        <a class="button" href="#tham-gia">Khám phá Pawfect <span aria-hidden="true">→</span></a>
-                        <a class="button button-outline" href="#tinh-nang">Tìm hiểu thêm</a>
-                    </div>
-                    <div class="hero-note">
-                        <div class="avatar-stack" aria-hidden="true">
-                            <img src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=80&h=80&q=80" alt="">
-                            <img src="https://images.unsplash.com/photo-1551717743-49959800b1f6?auto=format&fit=crop&w=80&h=80&q=80" alt="">
-                            <img src="https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=80&h=80&q=80" alt="">
-                        </div>
-                        <span><strong class="community-count">12.000+</strong> bé cún đã gia nhập cộng đồng</span>
-                    </div>
-                </div>
-                <div class="hero-visual" aria-label="Những chú chó đang vui chơi ngoài trời">
-                    <div class="hero-photo">
-                        <img src="https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?auto=format&fit=crop&w=1100&q=85" alt="Chú chó vui vẻ đang chạy trên bãi cỏ">
-                    </div>
-                    <span class="sparkle" aria-hidden="true">✦</span>
-                    <div class="floating-card card-match">
-                        <span class="floating-icon" aria-hidden="true">🐶</span>
-                        <span><strong>Bạn mới quanh đây!</strong><small>Gặp Bắp ở công viên nhé</small></span>
-                    </div>
-                    <div class="floating-card card-event">
-                        <span class="floating-icon" aria-hidden="true">🌳</span>
-                        <span><strong>Hẹn nhau cuối tuần</strong><small>12 cún sẽ tham gia</small></span>
-                    </div>
-                </div>
-            </div>
-        </section>
+  <aside class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <div class="mobile-menu-top">
+      <button class="menu-close" type="button" aria-label="Đóng menu">×</button>
+    </div>
+    <nav aria-label="Điều hướng trên di động">
+      <a href="#timeline">Dòng thời gian</a>
+      <a href="#revolution">Cách mạng 1917</a>
+      <a href="#collapse">Sự sụp đổ của Liên Xô</a>
+      <a href="#modern">Nước Nga hiện đại</a>
+      <a href="#people">Nhân vật</a>
+      <a href="#resources">Tư liệu</a>
+    </nav>
+    <a class="button button-primary" href="#timeline">Bắt đầu hành trình</a>
+  </aside>
 
-        <section class="community-strip" aria-label="Báo chí và cộng đồng">
-            <div class="container">
-                <p>Được yêu thích bởi cộng đồng <span class="community-count">12.000+</span> người bạn bốn chân</p>
-                <div class="press-logos" aria-label="Các đơn vị truyền thông">
-                    <span>petlife</span><span>The Daily Wag</span><span>GOOD DOG</span><span>paw &amp; order</span><span>🐾 urban tails</span>
-                </div>
-            </div>
-        </section>
-
-        <section class="features" id="tinh-nang">
-            <div class="container">
-                <div class="section-heading">
-                    <span class="eyebrow">Mọi điều bé cần</span>
-                    <h2>Một chiếc app, cả thế giới bạn bè</h2>
-                    <p class="section-copy">Pawfect giúp cuộc sống của cún cưng vui hơn mỗi ngày — và việc kết nối cũng dễ như một cái vẫy đuôi.</p>
-                </div>
-                <div class="feature-grid">
-                    <article class="feature-card">
-                        <span class="feature-icon" aria-hidden="true">🐕</span>
-                        <h3>Kết bạn bốn phương</h3>
-                        <p>Tìm những người bạn hợp tính ngay gần nhà, cùng độ tuổi hoặc chung sở thích.</p>
-                    </article>
-                    <article class="feature-card">
-                        <span class="feature-icon" aria-hidden="true">📍</span>
-                        <h3>Khám phá quanh đây</h3>
-                        <p>Tìm công viên, quán cà phê và những địa điểm luôn chào đón các bé cún.</p>
-                    </article>
-                    <article class="feature-card">
-                        <span class="feature-icon" aria-hidden="true">📸</span>
-                        <h3>Album khoảnh khắc</h3>
-                        <p>Chia sẻ ảnh, video và những câu chuyện đáng yêu trong nhật ký của bé.</p>
-                    </article>
-                    <article class="feature-card">
-                        <span class="feature-icon" aria-hidden="true">🎾</span>
-                        <h3>Lên lịch đi chơi</h3>
-                        <p>Tạo buổi hẹn ở công viên và rủ hội bạn mới cùng chạy nhảy, nô đùa.</p>
-                    </article>
-                    <article class="feature-card">
-                        <span class="feature-icon" aria-hidden="true">💬</span>
-                        <h3>Trò chuyện an toàn</h3>
-                        <p>Kết nối với chủ nuôi khác để sắp xếp buổi gặp gỡ phù hợp cho các bé.</p>
-                    </article>
-                    <article class="feature-card">
-                        <span class="feature-icon" aria-hidden="true">🩺</span>
-                        <h3>Hồ sơ của bé</h3>
-                        <p>Lưu thông tin, tính cách và sở thích để mọi cuộc gặp đều thoải mái hơn.</p>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <section class="testimonials" id="cam-nhan">
-            <div class="container">
-                <div class="section-heading">
-                    <span class="eyebrow">Đuôi vẫy không ngừng</span>
-                    <h2>Những chiếc mũi ướt nói gì?</h2>
-                    <p class="section-copy">Pawfect không chỉ giúp cún có bạn mới — mà còn đưa những người yêu cún lại gần nhau hơn.</p>
-                </div>
-                <div class="testimonial-grid">
-                    <article class="quote-card">
-                        <div class="stars" aria-label="5 trên 5 sao">★★★★★</div>
-                        <blockquote>“Từ ngày có Pawfect, cuối tuần của Đậu lúc nào cũng kín lịch đi chơi. Bé đã có cả hội bạn thân ở công viên gần nhà!”</blockquote>
-                        <div class="quote-person">
-                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&h=100&q=80" alt="Chân dung Minh Anh">
-                            <div><strong>Minh Anh</strong><span>Sen của Đậu, 2 tuổi</span></div>
-                        </div>
-                    </article>
-                    <article class="quote-card">
-                        <div class="stars" aria-label="5 trên 5 sao">★★★★★</div>
-                        <blockquote>“Mình tìm được những quán cà phê thân thiện với cún và gặp thêm nhiều người bạn dễ thương. App dùng vui mà tiện lắm!”</blockquote>
-                        <div class="quote-person">
-                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&h=100&q=80" alt="Chân dung Hoàng Nam">
-                            <div><strong>Hoàng Nam</strong><span>Sen của Bơ, 3 tuổi</span></div>
-                        </div>
-                    </article>
-                    <article class="quote-card">
-                        <div class="stars" aria-label="5 trên 5 sao">★★★★★</div>
-                        <blockquote>“Mít hơi nhút nhát, nhưng nhờ tìm được các bạn hiền lành cùng khu mà bé tự tin hơn hẳn. Cảm ơn Pawfect!”</blockquote>
-                        <div class="quote-person">
-                            <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=100&h=100&q=80" alt="Chân dung Thảo Vy">
-                            <div><strong>Thảo Vy</strong><span>Sen của Mít, 1 tuổi</span></div>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <section class="pricing" id="bang-gia">
-            <div class="container">
-                <div class="section-heading">
-                    <span class="eyebrow">Chọn gói yêu thích</span>
-                    <h2>Niềm vui cho mọi chiếc ví</h2>
-                    <p class="section-copy">Bắt đầu miễn phí và nâng cấp bất cứ lúc nào để mở khóa thêm nhiều trải nghiệm.</p>
-                </div>
-                <div class="pricing-grid">
-                    <article class="price-card">
-                        <h3>Bé năng động</h3>
-                        <p>Đủ vui để bắt đầu hành trình.</p>
-                        <div class="price">0đ <small>/ mãi mãi</small></div>
-                        <ul>
-                            <li>Tạo hồ sơ cho 1 bé cún</li>
-                            <li>Kết bạn và trò chuyện cơ bản</li>
-                            <li>Khám phá địa điểm quanh bạn</li>
-                        </ul>
-                        <a class="button button-outline" href="#tham-gia">Bắt đầu miễn phí</a>
-                    </article>
-                    <article class="price-card featured">
-                        <span class="popular-label">Được yêu thích nhất</span>
-                        <h3>Bé siêu xã giao</h3>
-                        <p>Thêm nhiều cuộc vui mỗi ngày.</p>
-                        <div class="price">79k <small>/ tháng</small></div>
-                        <ul>
-                            <li>Mọi tính năng của gói miễn phí</li>
-                            <li>Kết nối không giới hạn mỗi ngày</li>
-                            <li>Tạo sự kiện và hẹn chơi riêng</li>
-                            <li>Hồ sơ nổi bật trong khu vực</li>
-                        </ul>
-                        <a class="button" href="#tham-gia">Chọn gói này <span aria-hidden="true">→</span></a>
-                    </article>
-                    <article class="price-card">
-                        <h3>Hội bạn thân</h3>
-                        <p>Dành cho gia đình có nhiều bé.</p>
-                        <div class="price">149k <small>/ tháng</small></div>
-                        <ul>
-                            <li>Mọi tính năng của gói Siêu xã giao</li>
-                            <li>Hồ sơ cho tối đa 5 bé cún</li>
-                            <li>Album kỷ niệm không giới hạn</li>
-                            <li>Hỗ trợ ưu tiên từ Pawfect</li>
-                        </ul>
-                        <a class="button button-outline" href="#tham-gia">Chọn gói này</a>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <section class="cta" id="tham-gia">
-            <div class="container">
-                <span class="eyebrow">Cuộc vui sắp bắt đầu</span>
-                <h2>Người bạn thân tiếp theo của bé đang chờ!</h2>
-                <p>Đăng ký để nhận tin khi Pawfect mở cửa — bé cún của bạn sẽ là một trong những thành viên đầu tiên.</p>
-                <form class="signup-form" id="signup-form">
-                    <label for="email" class="visually-hidden">Địa chỉ email</label>
-                    <input id="email" name="email" type="email" placeholder="Email của bạn" autocomplete="email" required>
-                    <button class="button button-light" type="submit">Đăng ký ngay <span aria-hidden="true">→</span></button>
-                </form>
-                <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
-            </div>
-        </section>
-    </main>
-
-    <footer class="site-footer">
-        <div class="container">
-            <div class="footer-top">
-                <div class="footer-brand">
-                    <a class="brand" href="#trang-chu"><span class="brand-mark" aria-hidden="true">🐾</span>pawfect</a>
-                    <p>Nơi những chiếc đuôi gặp nhau. Kết nối cộng đồng cún cưng vui vẻ và thân thiện hơn mỗi ngày.</p>
-                </div>
-                <div class="footer-links" aria-label="Liên kết cuối trang">
-                    <a href="#tinh-nang">Tính năng</a>
-                    <a href="#cam-nhan">Cảm nhận</a>
-                    <a href="#bang-gia">Bảng giá</a>
-                    <a href="#tham-gia">Liên hệ</a>
-                    <a href="#tham-gia">Quyền riêng tư</a>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <span>© 2026 Pawfect. Được làm bằng thật nhiều tình yêu và bánh thưởng.</span>
-                <span>🐾 Dành cho mọi chiếc mũi ướt</span>
-            </div>
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow gold">Dự án lịch sử thế giới</p>
+          <h1>Từ Cách mạng tháng Mười đến nước Nga hiện đại</h1>
+          <p class="hero-copy">Hành trình của nước Nga với trọng tâm là cuộc cách mạng năm 1917, sự ra đời và sụp đổ của Liên Xô, và con đường hình thành Liên bang Nga ngày nay.</p>
+          <div class="button-row">
+            <a class="button button-primary" href="#timeline">Xem dòng thời gian</a>
+            <a class="button button-outline" href="#revolution">Cách mạng tháng Mười</a>
+          </div>
         </div>
-    </footer>
+        <div class="cover-placeholder">
+          <img class="photo-fill" src="images/nevsky-riot-1917.jpg" alt="Đám đông chạy tán loạn trên đại lộ Nevsky, Petrograd, ngày 4/7/1917" loading="eager">
+          <div class="cover-caption">
+            <strong>1917 → 1991</strong>
+            <span>Đại lộ Nevsky, Petrograd, 4/7/1917 — một trong những cảnh tượng của năm biến động.</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <style>
-        .visually-hidden {
-            position: absolute;
-            width: 1px;
-            height: 1px;
-            overflow: hidden;
-            clip: rect(0, 0, 0, 0);
-            white-space: nowrap;
-            clip-path: inset(50%);
-        }
-    </style>
-    <script>
-        const menuToggle = document.querySelector(".menu-toggle");
-        const navLinks = document.querySelector(".nav-links");
+    <section class="section" id="timeline">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Dòng thời gian</p>
+          <h2>Sáu thế kỷ, một dòng chảy</h2>
+          <p>Chọn một thời kỳ để xem tóm tắt và những cột mốc chính.</p>
+        </div>
+        <nav class="era-nav" aria-label="Các thời kỳ lịch sử">
+          <a href="#timeline"><small>862 – 1240</small>Rus’ Kiev</a>
+          <a href="#timeline"><small>1240 – 1547</small>Các Mông Cổ đô hộ</a>
+          <a href="#timeline"><small>1547 – 1721</small>Sa quốc Nga</a>
+          <a href="#timeline"><small>1721 – 1917</small>Đế quốc Nga</a>
+          <a href="#revolution"><small>1917 – 1991</small>Cách mạng &amp; Liên Xô</a>
+          <a href="#modern"><small>1991 – nay</small>Liên bang Nga</a>
+        </nav>
+        <div class="history-overview">
+          <div>
+            <p class="mini-label">1240 – 1547</p>
+            <h3>Ách Mông Cổ và Moscow trỗi dậy</h3>
+            <p>Cuộc chinh phục của quân Mông Cổ dưới thời Ba Tư Khan khiến nhiều trung tâm quyền lực Rus’ suy yếu. Moscow dần trở thành một thế lực quan trọng trong vùng và từng bước mở rộng ảnh hưởng.</p>
+          </div>
+          <div>
+            <p class="mini-label">Một số mốc chính</p>
+            <dl class="key-events">
+              <dt>1380</dt><dd>Trận Kulikovo: liên quân Nga đánh bại quân Kim Trướng Hãn quốc.</dd>
+              <dt>1480</dt><dd>Moscow xóa bỏ sự lệ thuộc vào Kim Trướng Hãn quốc.</dd>
+              <dt>1480</dt><dd>Cuộc đối đầu trên sông Ugra, chấm dứt sự thần phục Hãn quốc.</dd>
+              <dt>1547</dt><dd>Ivan IV lên ngôi, xưng Sa hoàng đầu tiên của Nga.</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        menuToggle.addEventListener("click", () => {
-            const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
-            menuToggle.setAttribute("aria-expanded", String(!isOpen));
-            menuToggle.setAttribute("aria-label", isOpen ? "Mở menu" : "Đóng menu");
-            navLinks.classList.toggle("is-open", !isOpen);
-        });
+    <section class="section section-sand" id="revolution">
+      <div class="wrap feature-grid">
+        <div class="feature-intro">
+          <p class="eyebrow">Trọng tâm 1 · 1917</p>
+          <h2>Cách mạng tháng Mười Nga</h2>
+          <p>Năm 1917, hai cuộc cách mạng nối tiếp đã chấm dứt chế độ Sa hoàng và mở đầu cho nhà nước Xô viết.</p>
+          <div class="date-card">
+            <strong>25/10 · 7/11</strong>
+            <p>Lịch Julian và lịch Gregorian — vì vậy sự kiện được gọi là “tháng Mười”.</p>
+          </div>
+          <figure class="photo-figure">
+            <div class="photo-placeholder light has-photo wide"><img src="images/petrograd-1917-rally.jpg" alt="Cuộc mít tinh trên Quảng trường Cung điện, Petrograd, 1917, với các khẩu hiệu “Ruộng đất và Tự do”" loading="lazy"></div>
+            <figcaption>Mít tinh ngày 1/5 (lịch Gregorian) trên Quảng trường Cung điện, Petrograd, 1917.</figcaption>
+          </figure>
+        </div>
+        <div class="event-list" aria-label="Các sự kiện Cách mạng Nga năm 1917">
+          <article class="event">
+            <time datetime="1917-03-15">15/3/1917</time>
+            <h3>Nicholas II thoái vị</h3>
+            <p>Chính phủ lâm thời và các Xô viết cùng tồn tại.</p>
+          </article>
+          <article class="event">
+            <time datetime="1917-04-16">16/4/1917</time>
+            <h3>Lenin trở về Petrograd</h3>
+            <p>Công bố “Luận cương tháng Tư”, kêu gọi chuyển giao quyền lực cho các Xô viết.</p>
+          </article>
+          <article class="event">
+            <time datetime="1917-11-07">7/11/1917</time>
+            <h3>Khởi nghĩa vũ trang</h3>
+            <p>Chiếm Cung điện Mùa đông, lật đổ Chính phủ lâm thời.</p>
+          </article>
+          <article class="event">
+            <time datetime="1917-11-08">8/11/1917</time>
+            <h3>Những sắc lệnh đầu tiên</h3>
+            <p>Đại hội Xô viết thông qua các sắc lệnh về Hòa bình và Đất đai.</p>
+          </article>
+          <article class="event">
+            <time datetime="1918-03">3/1918</time>
+            <h3>Hòa ước Brest-Litovsk</h3>
+            <p>Nga Xô viết rút khỏi Thế chiến I và nhường một phần lãnh thổ.</p>
+          </article>
+          <article class="event">
+            <time datetime="1918">1918 – 1922</time>
+            <h3>Nội chiến Nga</h3>
+            <p>Hồng quân giao chiến với các lực lượng chống Bolshevik trên nhiều mặt trận.</p>
+          </article>
+          <article class="event">
+            <time datetime="1922-12-30">30/12/1922</time>
+            <h3>Thành lập Liên Xô</h3>
+            <p>Các nước cộng hòa Xô viết ký hiệp ước thành lập Liên bang Cộng hòa Xã hội chủ nghĩa Xô viết.</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-        navLinks.addEventListener("click", (event) => {
-            if (event.target.closest("a")) {
-                navLinks.classList.remove("is-open");
-                menuToggle.setAttribute("aria-expanded", "false");
-                menuToggle.setAttribute("aria-label", "Mở menu");
-            }
-        });
+    <section class="section section-dark" id="collapse">
+      <div class="wrap feature-grid">
+        <div class="feature-intro">
+          <p class="eyebrow gold">Trọng tâm 2 · 1985 – 1991</p>
+          <h2>Sự sụp đổ của Liên Xô</h2>
+          <p>Từ công cuộc cải tổ của Gorbachev, làn sóng thay đổi ở Đông Âu dẫn đến tuyên bố độc lập của nhiều nước cộng hòa, hai siêu cường trong Chiến tranh Lạnh dần khép lại.</p>
+          <div class="date-card outlined">
+            <strong>26/12/1991</strong>
+            <p>Liên Xô giải thể; Liên bang Nga là quốc gia kế thừa.</p>
+          </div>
+        </div>
+        <div class="event-list" aria-label="Các mốc dẫn đến sự tan rã của Liên Xô">
+          <article class="event">
+            <time datetime="1985-03-11">11/3/1985</time>
+            <h3>Gorbachev lên cầm quyền</h3>
+            <p>Khởi xướng perestroika và glasnost.</p>
+          </article>
+          <article class="event">
+            <time datetime="1989-11-09">9/11/1989</time>
+            <h3>Bức tường Berlin sụp đổ</h3>
+            <p>Làn sóng thay đổi lan khắp Đông Âu.</p>
+          </article>
+          <article class="event">
+            <time datetime="1990-06-12">12/6/1990</time>
+            <h3>Bản tuyên ngôn về chủ quyền</h3>
+            <p>CHXHCN Xô viết Liên bang Nga tuyên bố chủ quyền quốc gia.</p>
+          </article>
+          <article class="event">
+            <time datetime="1991-08-19">19 – 21/8/1991</time>
+            <h3>Đảo chính thất bại</h3>
+            <p>Nhóm cứng rắn bị phản kháng và quyền lực trung ương suy yếu nhanh chóng.</p>
+          </article>
+          <article class="event">
+            <time datetime="1991-12-08">8/12/1991</time>
+            <h3>Hiệp định Belovezha</h3>
+            <p>Nga, Belarus và Ukraine lập Cộng đồng các Quốc gia Độc lập.</p>
+          </article>
+          <article class="event">
+            <time datetime="1991-12-25">25/12/1991</time>
+            <h3>Gorbachev từ chức</h3>
+            <p>Lá cờ Liên Xô được hạ xuống khỏi Điện Kremlin.</p>
+          </article>
+          <article class="event">
+            <time datetime="1991-12-26">26/12/1991</time>
+            <h3>Liên Xô giải thể</h3>
+            <p>Xô viết Tối cao tuyên bố chấm dứt sự tồn tại của Liên Xô.</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-        document.querySelector("#signup-form").addEventListener("submit", (event) => {
-            event.preventDefault();
-            const email = document.querySelector("#email");
-            const message = document.querySelector("#form-message");
-            if (!email.reportValidity()) return;
-            message.textContent = "Cảm ơn bạn! Pawfect sẽ sớm gửi tin vui đến hộp thư của bạn.";
-            email.value = "";
-        });
-    </script>
+    <section class="section" id="modern">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Trọng tâm 3 · từ 1991</p>
+          <h2>Từ Liên Xô đến nước Nga hiện đại</h2>
+          <p>Những bước chuyển lớn về thể chế và kinh tế trong thập niên đầu tiên của Liên bang Nga.</p>
+        </div>
+        <div class="modern-grid">
+          <article class="modern-card">
+            <time>1991</time><h3>Nước Nga kế thừa</h3>
+            <p>Liên bang Nga kế thừa vị trí của Liên Xô tại Liên Hợp Quốc, cả về ghế thường trực Hội đồng Bảo an.</p>
+          </article>
+          <article class="modern-card">
+            <time>1992</time><h3>Cải cách thị trường</h3>
+            <p>Giá cả được tự do hóa, mở đầu quá trình chuyển sang kinh tế thị trường.</p>
+          </article>
+          <article class="modern-card">
+            <time>1993</time><h3>Hiến pháp mới</h3>
+            <p>Hiến pháp được thông qua qua trưng cầu dân ý ngày 12 tháng 12.</p>
+          </article>
+          <article class="modern-card">
+            <time>1998</time><h3>Khủng hoảng tài chính</h3>
+            <p>Đồng rúp mất giá mạnh, Nga vỡ nợ nội địa bằng trái phiếu.</p>
+          </article>
+          <article class="modern-card">
+            <time>31/12/1999</time><h3>Chuyển giao quyền lực</h3>
+            <p>Boris Yeltsin từ chức; Vladimir Putin trở thành quyền Tổng thống.</p>
+          </article>
+          <article class="modern-card future">
+            <time>2000 → nay</time><h3>Giai đoạn đương đại</h3>
+            <p>Những bước ngoặt lịch sử của Liên bang Nga trong thế kỷ 21.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-sand" id="people">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Nhân vật</p>
+          <h2>Những gương mặt của một thế kỷ biến động</h2>
+        </div>
+        <div class="people-grid">
+          <article class="person">
+            <div class="photo-placeholder light has-photo portrait"><img src="images/nicholas-ii.jpg" alt="Chân dung Nicholas II, 1898" loading="lazy"></div>
+            <h3>Nicholas II</h3><span class="years">1868 – 1918</span>
+            <p>Sa hoàng cuối cùng của nước Nga, thoái vị ngày 15/3/1917.</p>
+          </article>
+          <article class="person">
+            <div class="photo-placeholder light has-photo portrait"><img src="images/lenin.jpg" alt="Chân dung V. I. Lenin" loading="lazy"></div>
+            <h3>V. I. Lenin</h3><span class="years">1870 – 1924</span>
+            <p>Lãnh đạo Đảng Bolshevik, đứng đầu chính phủ Xô viết đầu tiên.</p>
+          </article>
+          <article class="person">
+            <div class="photo-placeholder light has-photo portrait"><img src="images/gorbachev.jpg" alt="Chân dung Mikhail Gorbachev" loading="lazy"></div>
+            <h3>Mikhail Gorbachev</h3><span class="years">1931 – 2022</span>
+            <p>Tổng bí thư cuối cùng của Đảng Cộng sản Liên Xô, khởi xướng cải tổ.</p>
+          </article>
+          <article class="person">
+            <div class="photo-placeholder light has-photo portrait"><img src="images/yeltsin.jpg" alt="Chân dung Boris Yeltsin" loading="lazy"></div>
+            <h3>Boris Yeltsin</h3><span class="years">1931 – 2007</span>
+            <p>Tổng thống đầu tiên của Liên bang Nga.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="resources">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Tư liệu</p>
+          <h2>Khám phá sâu hơn</h2>
+        </div>
+        <div class="resource-grid">
+          <article class="resource-card">
+            <svg class="resource-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14m6-12v14"/>
+            </svg>
+            <h3>Bản đồ lịch sử</h3>
+            <p>Lãnh thổ Nga, Liên Xô và các nước cộng hòa trước và sau năm 1991.</p>
+            <a href="#timeline">Xem bản đồ →</a>
+          </article>
+          <article class="resource-card">
+            <svg class="resource-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="1"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/>
+            </svg>
+            <h3>Thư viện tư liệu</h3>
+            <p>Ảnh, áp phích và trích đoạn văn kiện, kèm chú thích nguồn gốc.</p>
+            <a href="#people">Mở thư viện →</a>
+          </article>
+          <article class="resource-card">
+            <svg class="resource-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.2 1.8c-1.1 1-1.8 1.3-1.8 3"/><path d="M12 17.5v.1"/>
+            </svg>
+            <h3>Câu hỏi ôn tập</h3>
+            <p>Bộ trắc nghiệm ngắn theo từng giai đoạn để kiểm tra kiến thức.</p>
+            <a href="#timeline">Làm bài →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true"></span><span>Biên niên sử Nga</span></a>
+          <p>Dự án môn Lịch sử về nước Nga. Thực hiện bởi [TÊN NHÓM / LỚP] — giáo viên hướng dẫn [TÊN GIÁO VIÊN].</p>
+        </div>
+        <div>
+          <h2>Khám phá</h2>
+          <nav class="footer-links" aria-label="Liên kết khám phá">
+            <a href="#timeline">Dòng thời gian</a>
+            <a href="#revolution">Cách mạng 1917</a>
+            <a href="#collapse">Sự sụp đổ của Liên Xô</a>
+            <a href="#modern">Nước Nga hiện đại</a>
+          </nav>
+        </div>
+        <div>
+          <h2>Nguồn tham khảo</h2>
+          <p>[Danh mục sách, bài nghiên cứu và website đã sử dụng]</p>
+        </div>
+      </div>
+      <div class="copyright">© 2026 Biên niên sử Nga — Sản phẩm học tập, phi thương mại.</div>
+    </div>
+  </footer>
+
+  <script>
+    const menu = document.querySelector("#mobile-menu");
+    const menuToggle = document.querySelector(".menu-toggle");
+    const menuClose = document.querySelector(".menu-close");
+
+    function setMenuOpen(isOpen) {
+      menu.classList.toggle("is-open", isOpen);
+      menu.setAttribute("aria-hidden", String(!isOpen));
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      document.body.classList.toggle("menu-open", isOpen);
+      if (isOpen) menuClose.focus();
+      else menuToggle.focus();
+    }
+
+    menuToggle.addEventListener("click", () => setMenuOpen(true));
+    menuClose.addEventListener("click", () => setMenuOpen(false));
+    menu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => setMenuOpen(false));
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && menu.classList.contains("is-open")) setMenuOpen(false);
+    });
+  </script>
 </body>
 </html>
